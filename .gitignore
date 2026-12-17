@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+# generated binaries - rebuild with the commands in README.md
+assets/*.png
+assets/audio/*.ogg
+assets/audio/*.mp3
+assets/audio/*.wav

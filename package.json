@@ -1,0 +1,18 @@
+{
+  "name": "pebble-the-penguin",
+  "version": "1.0.0-rc1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:level": "node tools/buildLevel.mjs",
+    "build:assets": "python3 tools/gen_assets.py",
+    "build:audio": "python3 tools/gen_audio.py",
+    "check:assets": "python3 tools/check_assets.py",
+    "check:audio": "python3 tools/check_audio.py",
+    "test": "node tests/run.mjs && node tests/lab.mjs && node tests/systems.mjs && node tests/level.mjs && node tests/game.mjs && node tests/boss.mjs && node tests/phases.mjs && node tests/flow.mjs && node tests/anim.mjs && node tests/audio.mjs && node tests/input2.mjs && node tests/smoke.mjs",
+    "check": "npm test && npm run check:assets && npm run check:audio",
+    "serve": "python3 -m http.server 8080",
+    "serve:dist": "python3 -m http.server 8081 --directory dist"
+  }
+}
