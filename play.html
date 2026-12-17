@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble the Penguin - Frostfall Coast (S7 build)</title>
+<style>
+html,body{margin:0;height:100%;background:#10243a;overflow:hidden;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#fff}
+canvas{display:block}
+#hud{position:fixed;left:8px;top:8px;font:600 15px monospace;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:4px;pointer-events:none;display:none}
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,25,45,.78);text-align:center}
+.screen.on{display:flex}
+.panel{background:#16314f;border:2px solid #73D9D7;border-radius:10px;padding:22px 30px;max-width:560px;line-height:1.5}
+h1{margin:0 0 4px;font-size:34px;color:#B8E7F5;letter-spacing:1px}h2{margin:0 0 10px;color:#B8E7F5}
+button{display:block;width:100%;margin:8px 0;padding:12px 16px;font:600 17px system-ui;color:#fff;background:#233B5D;border:2px solid #426487;border-radius:8px;cursor:pointer;min-height:44px}
+h3{margin:12px 0 2px;color:#73D9D7;font-size:15px;text-align:left}select{font:inherit;padding:6px;margin-left:auto}input[type=range]{margin-left:auto;width:55%}.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px}.keys button{margin:0;font-size:15px}
+#touch{position:fixed;inset:0;display:none;touch-action:none;user-select:none;-webkit-user-select:none;z-index:5}.tbtn{position:absolute;border-radius:50%;background:rgba(18,30,48,.55);border:3px solid rgba(184,231,245,.85);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 14px system-ui;color:#fff;touch-action:none}.tbtn.on{background:rgba(115,217,215,.55)}.tbtn.dpad{border-radius:18px;background:linear-gradient(#fff4,#fff4) center/12% 70% no-repeat,linear-gradient(#fff4,#fff4) center/70% 12% no-repeat,rgba(18,30,48,.45)}.tbtn.joy::after{content:'';position:absolute;inset:34%;border-radius:50%;background:rgba(184,231,245,.25)}
+#t-thumb{position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(243,250,252,.8);pointer-events:none}#t-pause{position:absolute;width:48px;height:48px;border-radius:10px;background:rgba(18,30,48,.55);border:2px solid rgba(184,231,245,.85);color:#fff;font:700 18px system-ui;text-align:center;line-height:48px}
+button:hover{background:#2c4a73}button:focus-visible{outline:3px solid #F3A244;outline-offset:2px}
+label.opt{display:flex;align-items:center;gap:10px;text-align:left;margin:10px 0;font-size:16px}
+label.opt input{width:22px;height:22px}
+small{color:#9fb7cc}
+#introText{font-size:22px;max-width:640px;min-height:80px}#introWho{color:#F3A244;font-weight:700}
+#warn{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#8a2a2a;padding:6px 12px;border-radius:4px;display:none;font-size:14px}
+</style></head>
+<body><canvas id="c"></canvas><div id="hud" aria-live="off"></div><div id="warn" role="status"></div>
+<div class="screen on" id="s-title"><div class="panel"><img src="assets/logo.png" alt="Pebble the Penguin" style="image-rendering:pixelated;width:min(420px,80vw);display:block;margin:0 auto 6px"><div style="margin-bottom:12px;color:#9fb7cc">Frostfall Coast - S7 build</div>
+<button id="b-continue">Continue</button><button id="b-new">New Game</button><button id="b-settings">Settings</button><button id="b-help">Controls</button></div></div>
+<div class="screen" id="s-difficulty"><div class="panel"><h2>Choose difficulty</h2><button id="b-std">Standard - 3 hearts, 5 lives, a defeat restarts the level</button><button id="b-easy">Easy - 5 hearts, unlimited lives, respawn at checkpoints</button><button id="b-diffback">Back</button><small>Difficulty cannot be changed during a run.</small></div></div>
+<div class="screen" id="s-intro"><div class="panel"><div id="introWho"></div><div id="introText"></div><small id="introDots"></small><button id="b-intropause">Pause</button><button id="b-skip" style="display:none">Skip intro</button></div></div>
+<div class="screen" id="s-dialogue"><div class="panel"><div id="dlgWho" style="color:#F3A244;font-weight:700"></div><div id="dlgText" style="font-size:20px;margin:6px 0 12px"></div><button id="b-dlg">Continue (Enter / Space)</button></div></div>
+<div class="screen" id="s-pause"><div class="panel"><h2 id="pauseTitle">Paused</h2><button id="b-resume">Resume</button><button id="b-psettings">Settings</button><button id="b-restart">Restart attempt</button><button id="b-title">Save and go to title</button></div></div>
+<div class="screen" id="s-settings"><div class="panel" style="max-height:88vh;overflow:auto;width:min(560px,92vw)"><h2>Settings</h2>
+<h3>Accessibility</h3>
+<label class="opt"><input type="checkbox" id="o-reduced"> Reduced motion (no flashing, flicker or drifting scenery)</label>
+<label class="opt"><input type="checkbox" id="o-toggle"> Toggle slide (press the slide key to start and stop sliding)</label>
+<label class="opt"><input type="checkbox" id="o-contrast"> High contrast terrain</label>
+<h3>Sound</h3>
+<label class="opt">Master <input type="range" id="o-master" min="0" max="1" step="0.05" aria-label="Master volume"></label>
+<label class="opt">Music <input type="range" id="o-music" min="0" max="1" step="0.05" aria-label="Music volume"></label>
+<label class="opt">Effects <input type="range" id="o-sfx" min="0" max="1" step="0.05" aria-label="Effects volume"></label>
+<label class="opt"><input type="checkbox" id="o-mute"> Mute everything</label>
+<h3>Graphics</h3>
+<label class="opt">Quality <select id="o-quality" aria-label="Graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+<h3>Touch controls</h3>
+<label class="opt">Show <select id="o-touch" aria-label="Touch controls"><option value="auto">Auto (touch devices)</option><option value="on">Always</option><option value="off">Never</option></select></label>
+<label class="opt">Movement <select id="o-layout" aria-label="Touch movement style"><option value="dpad">D-pad</option><option value="joystick">Joystick</option></select></label>
+<label class="opt"><input type="checkbox" id="o-left"> Left-handed layout</label>
+<label class="opt">Size <input type="range" id="o-tsize" min="0.8" max="1.4" step="0.1" aria-label="Touch control size"></label>
+<label class="opt">Opacity <input type="range" id="o-topacity" min="0.3" max="1" step="0.1" aria-label="Touch control opacity"></label>
+<h3>Keyboard controls</h3>
+<div class="keys"><button id="k-left"></button><button id="k-right"></button><button id="k-up"></button><button id="k-down"></button><button id="k-jump"></button><button id="k-slide"></button></div>
+<small id="keyMsg" role="status"></small><button id="b-keyreset">Reset keys to default</button>
+<small>Esc, P (pause), Tab and Enter cannot be reassigned. Gamepad: stick or D-pad, A jump, X slide/dive, Start pause.</small><button id="b-sback">Back</button></div></div>
+<div class="screen" id="s-help"><div class="panel"><h2>Controls</h2><p>Arrows or WASD to move (up/down also swim)<br>Space to jump (release early for a short hop)<br>Shift to slide while moving; press Shift in the air to dive<br>Esc or P to pause. Keys can be changed in Settings.<br>Touch: on-screen pad, JUMP and SLIDE. Gamepad: stick, A jump, X slide, Start pause.<br>Land on, slide into or dive into enemies to defeat them.<br>Three routes: stairs up, the main track, or drop into the pits.</p><button id="b-hback">Back</button></div></div>
+<div class="screen" id="s-confirm"><div class="panel"><h2 id="cMsg"></h2><button id="b-yes">Yes</button><button id="b-no">No</button></div></div>
+<div class="screen" id="s-results"><div class="panel"><h2>Captain Blubber is defeated!</h2><div id="resBody" style="margin-bottom:10px"></div><button id="b-retry">Retry</button><button id="b-rtitle">Title</button></div></div>
+<div class="screen" id="s-gameover"><div class="panel"><h2>Game over</h2><p>Out of lives.</p><button id="b-grestart">Restart (5 lives)</button><button id="b-gtitle">Title</button></div></div>
+<div id="touch" aria-label="Touch controls"><div id="t-move" class="tbtn dpad" aria-label="Move"><div id="t-thumb"></div></div><div id="t-jump" class="tbtn act" aria-label="Jump">JUMP</div><div id="t-slide" class="tbtn act" aria-label="Slide">SLIDE</div><div id="t-pause" aria-label="Pause">II</div></div>
+<script type="module" src="src/game.js"></script></body></html>

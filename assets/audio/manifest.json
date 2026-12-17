@@ -1,0 +1,91 @@
+{
+ "tracks": {
+  "frostfall": {
+   "title": "Frostfall Funk",
+   "loop": true,
+   "duration": 63.158
+  },
+  "boss": {
+   "title": "Seal the Deal",
+   "loop": true,
+   "duration": 47.407
+  },
+  "title": {
+   "title": "Pebble's Adventure",
+   "loop": true,
+   "duration": 32.0
+  },
+  "intro": {
+   "title": "The Missing Pebbles",
+   "loop": false,
+   "duration": 19.2
+  },
+  "victory": {
+   "title": "Cool as Ice",
+   "loop": false,
+   "duration": 4.0
+  },
+  "gameover": {
+   "title": "Slippery Situation",
+   "loop": false,
+   "duration": 3.6
+  }
+ },
+ "sfx": {
+  "checkpoint": {
+   "duration": 0.97
+  },
+  "boss_hit": {
+   "duration": 0.7
+  },
+  "boss_defeat": {
+   "duration": 2.2
+  },
+  "confirm": {
+   "duration": 0.24
+  },
+  "cancel": {
+   "duration": 0.24
+  },
+  "crusher": {
+   "duration": 0.35
+  },
+  "icicle": {
+   "duration": 0.4
+  },
+  "snowball": {
+   "duration": 0.3
+  },
+  "gem": {
+   "duration": 0.5
+  },
+  "jump": {
+   "duration": 0.18
+  },
+  "dive": {
+   "duration": 0.42
+  },
+  "slide": {
+   "duration": 0.6
+  },
+  "splash": {
+   "duration": 0.6
+  },
+  "hurt": {
+   "duration": 0.4
+  },
+  "defeat": {
+   "duration": 0.55
+  },
+  "health": {
+   "duration": 0.5
+  },
+  "extralife": {
+   "duration": 1.075
+  }
+ },
+ "formats": [
+  "ogg",
+  "mp3"
+ ]
+}

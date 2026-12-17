@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble - Physics Lab (dev only)</title>
+<style>html,body{margin:0;height:100%;background:#10243a;overflow:hidden;font-family:monospace}
+canvas{display:block;touch-action:none}
+#hud{position:fixed;left:8px;top:8px;color:#fff;white-space:pre;font-size:12px;background:rgba(0,0,0,.45);padding:6px;border-radius:4px;pointer-events:none}
+#help{position:fixed;right:8px;top:8px;color:#cde;font-size:12px;background:rgba(0,0,0,.45);padding:6px;border-radius:4px;white-space:pre;pointer-events:none}</style></head>
+<body><canvas id="c"></canvas><div id="hud"></div>
+<div id="help">Arrows/WASD move (down/up = swim)
+Space jump   Shift slide / dive (press in air)
+1 Flat  2 Ice  3 Rock  4 Halfpipe  5 Hill/ramp
+6 Loop (passes)  7 Loop (fails)  8 Pool  9 Air drop
+R reset   P pause   . step (paused)   F1 overlay
+Dev-only physics lab - serve over http</div>
+<script type="module" src="src/lab.js"></script></body></html>

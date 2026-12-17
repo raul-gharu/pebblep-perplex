@@ -1,0 +1,6 @@
+# Chase, boss and game flow (S5)
+Phases: level -> chase (at x=15900) -> boss (arena trigger x=18300, walls close) -> results. Standard death = whole level resets; Easy death = restart at the phase entry (chase start or arena entry, boss hits back to 0).
+Chase: Blubber's hovercraft stays ahead and lobs snowballs at a marked ground spot (about 1 s warning); four piston crushers warn for 0.9 s before dropping. No timer and no speed gate; the arena trigger is crossed automatically.
+Boss (src/boss.js): entrance, then a fixed cycle charge -> volley -> drill. Each pattern has a tell and ends in an exposed window (2.5 s, longer on Easy) when a stomp, slide or dive counts. One hit per window; the boss then hurts-recovers (harmless) and the next pattern starts. Tells shorten 10% after 2 hits and 20% after 4. The fifth hit stops every threat at once and plays a 2.5 s breakdown.
+Flow (src/flow.js): title, difficulty, intro (17.5 s, unskippable until introSeen), play, dialogue, pause, settings, results, game over. Continue returns to a paused state needing an explicit Resume. Saves are written every ~7 s on safe flat ground, at checkpoints, phase entry, pause and life loss; cleared on victory and game over.
+Settings that work today: reduced motion, toggle-slide, high contrast. Volume, key remapping, touch controls: not built.
